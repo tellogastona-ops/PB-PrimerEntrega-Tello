@@ -18,7 +18,14 @@ router.post('/', async (req, res) => {
     if (!title || !description || !code || !price || stock === undefined || !category) {
         return res.status(400).json({ error: 'Faltan campos obligatorios' });
     }
+    
     const newProduct = await productManager.addProduct(req.body);
+    
+    // Emitir la lista actualizada a todos los clientes conectados
+    const updatedProducts = await productManager.getProducts();
+    const io = req.app.get('socketio');
+    io.emit('updateProducts', updatedProducts);
+
     res.status(201).json(newProduct);
 });
 
@@ -29,7 +36,17 @@ router.put('/:pid', async (req, res) => {
 
 router.delete('/:pid', async (req, res) => {
     const deleted = await productManager.deleteProduct(req.params.pid);
-    deleted ? res.json({ status: 'success', message: 'Producto eliminado' }) : res.status(404).json({ error: 'Producto no encontrado' });
+    
+    if (deleted) {
+        // Emitir la lista actualizada tras eliminar
+        const updatedProducts = await productManager.getProducts();
+        const io = req.app.get('socketio');
+        io.emit('updateProducts', updatedProducts);
+        
+        res.json({ status: 'success', message: 'Producto eliminado' });
+    } else {
+        res.status(404).json({ error: 'Producto no encontrado' });
+    }
 });
 
 export default router;

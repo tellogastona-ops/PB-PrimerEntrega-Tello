@@ -1,0 +1,13 @@
+<h1>Lista de Productos (Home Estático)</h1>
+<a href="/realtimeproducts">Ir a la sección en Tiempo Real 🚀</a>
+
+<div id="products-list">
+    {{#each products}}
+        <div class="product-card">
+            <h3>{{this.title}}</h3>
+            <p>{{this.description}}</p>
+            <p><strong>Precio:</strong> ${{this.price}}</p>
+            <p><small>Categoría: {{this.category}} | Código: {{this.code}}</small></p>
+        </div>
+    {{/each}}
+</div>

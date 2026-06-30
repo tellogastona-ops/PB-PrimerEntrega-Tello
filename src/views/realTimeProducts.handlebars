@@ -1,0 +1,37 @@
+<h1>Panel de Productos en Tiempo Real</h1>
+<a href="/">Ir al Home Estático 🏠</a>
+<br><br>
+
+<form id="product-form">
+    <h3>Agregar Nuevo Producto</h3>
+    <input type="text" id="title" placeholder="Título del producto" required>
+    <input type="text" id="description" placeholder="Descripción" required>
+    <input type="number" id="price" placeholder="Precio" required>
+    <input type="text" id="code" placeholder="Código único" required>
+    <input type="number" id="stock" placeholder="Stock disponible" required>
+    <input type="text" id="category" placeholder="Categoría" required>
+    <button type="submit">Guardar Producto</button>
+</form>
+
+<hr>
+
+<h2>Productos Activos</h2>
+
+<div id="products-container">
+    {{#if products.length}}
+        {{#each products}}
+            <div class="product-card">
+                <h3>{{this.title}}</h3>
+                <p>{{this.description}}</p>
+                <p><strong>Precio:</strong> ${{this.price}}</p>
+                <p><small>Código: {{this.code}} | Stock: {{this.stock}}</small></p>
+                <button class="btn-delete" onclick="deleteProduct('{{this.id}}')">Eliminar Producto</button>
+            </div>
+        {{/each}}
+    {{else}}
+        <p>No hay productos en stock actualmente.</p>
+    {{/if}}
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/realTime.js"></script>
